@@ -1,6 +1,6 @@
 # Pressing Prompts
 
-An independently-branded, openly accessible learning experience focused on AI ethics for higher education.
+An openly accessible learning experience focused on AI ethics for higher education. A project of Duke's Center for Teaching and Learning and Duke Libraries.
 
 > Pressing Prompts was incubated at Duke University during the 2024–25 academic year through a collaboration between Duke University Libraries and the Center for Teaching and Learning.
 

@@ -131,11 +131,11 @@ export default function AboutPage() {
             critiques shared with us by many helpful people.
           </p>
           <p style={paragraphStyle}>
-            Following feedback and redesign, Pressing Prompts has launched as an openly
-            accessible pedagogical experiment that provides educators with thematically-organized
-            collections of activities, resources, and guidance. Similar to our first version,
-            you can browse Pressing Prompts by topic and adapt what works for your course and
-            students.
+            Following feedback and redesign, Duke’s CTL and Duke Libraries launched Pressing
+            Prompts as an openly accessible pedagogical experiment that provides educators with
+            thematically-organized collections of activities, resources, and guidance. Similar
+            to our first version, you can browse Pressing Prompts by topic and adapt what works
+            for your course and students.
           </p>
           <BackToTop />
         </Section>

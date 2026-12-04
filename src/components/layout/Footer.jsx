@@ -2,11 +2,14 @@ import { Link } from "react-router-dom";
 import { T } from "../../styles/tokens.js";
 
 // ─── Footer ───
-// The Duke incubation attribution that previously lived here has moved to
-// the About page (where the team is drafting an expanded narrative).
-// A discreet Privacy link sits alongside the license note. The Privacy
-// page (drafted Sprint 5) declares the project's existing stance: no
-// accounts, no browser storage, no analytics, session-only playlist.
+// Two tiers. The upper tier names Pressing Prompts as a project of Duke's
+// Center for Teaching and Learning and Duke Libraries (December 2026, when
+// the site stopped describing itself as independent). The logos are served
+// from public/partners/ — never hotlinked — so the footer adds no
+// third-party request and the Privacy page's network-footprint claim holds.
+// The lower tier is unchanged: wordmark, licenses, and a discreet Privacy
+// link. The Privacy page declares the project's stance: no accounts, no
+// browser storage, no analytics, session-only playlist.
 
 export default function Footer() {
   return (
@@ -17,6 +20,62 @@ export default function Footer() {
         color: "rgba(255,255,255,0.5)",
       }}
     >
+      {/* Upper tier — the partnership */}
+      <div
+        style={{
+          maxWidth: "1080px",
+          margin: "0 auto 28px",
+          paddingBottom: "28px",
+          borderBottom: "1px solid rgba(255,255,255,0.1)",
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "16px 32px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "16px 28px",
+          }}
+        >
+          <a href="https://ctl.duke.edu/" target="_blank" rel="noopener noreferrer" style={logoLinkStyle}>
+            <img
+              src="/partners/duke-ctl-logo-white.png"
+              alt="Duke Center for Teaching and Learning"
+              width="226"
+              height="27"
+              style={{ display: "block", height: "27px", width: "auto", maxWidth: "100%" }}
+            />
+          </a>
+          <a href="https://library.duke.edu/" target="_blank" rel="noopener noreferrer" style={logoLinkStyle}>
+            <img
+              src="/partners/duke-libraries-logo-white.png"
+              alt="Duke University Libraries"
+              width="114"
+              height="36"
+              style={{ display: "block", height: "36px", width: "auto", maxWidth: "100%" }}
+            />
+          </a>
+        </div>
+        <p
+          style={{
+            fontFamily: T.sans,
+            fontSize: "13px",
+            lineHeight: 1.6,
+            color: "rgba(255,255,255,0.7)",
+            margin: 0,
+            flex: "1 1 260px",
+            minWidth: 0,
+          }}
+        >
+          Pressing Prompts is a project of Duke’s Center for Teaching and Learning and Duke Libraries.
+        </p>
+      </div>
+
+      {/* Lower tier — unchanged */}
       <div
         style={{
           maxWidth: "1080px",
@@ -70,3 +129,9 @@ export default function Footer() {
     </footer>
   );
 }
+
+const logoLinkStyle = {
+  display: "block",
+  lineHeight: 0,
+  borderRadius: "2px",
+};
