@@ -55,6 +55,8 @@ export default function HomePage() {
           @keyframes heroDotFloat0 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
           @keyframes heroDotFloat1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
           @keyframes heroDotFloat2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+          .hero-partner-ctl { height: 27px; width: auto; display: block; }
+          @media (max-width: 600px) { .hero-partner-ctl { height: 52px; } }
         `}</style>
 
         <div style={{ maxWidth: "1080px", margin: "0 auto", position: "relative", zIndex: 1 }}>
@@ -88,6 +90,51 @@ export default function HomePage() {
                 An open collection of activities, resources, and pedagogical guidance for higher education
                 instructors bringing AI ethics into their classrooms.
               </p>
+
+              {/* Partnership — homepage only (the footer carries it site-wide).
+                  The CTL logo swaps to its vertical lockup under 600px so the
+                  two logos sit side by side as a balanced pair on phones; the
+                  browser picks the file, no script. Logos are served from
+                  public/partners/, never hotlinked. */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "14px 28px",
+                  marginTop: "32px",
+                }}
+              >
+                <span style={{ ...T.type.eyebrow, color: "rgba(255,255,255,0.55)" }}>A project of</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
+                  <a href="https://ctl.duke.edu/" target="_blank" rel="noopener noreferrer" style={{ display: "block", lineHeight: 0 }}>
+                    <picture>
+                      <source
+                        media="(max-width: 600px)"
+                        srcSet="/partners/duke-ctl-logo-vertical-white.png"
+                        width="128"
+                        height="52"
+                      />
+                      <img
+                        className="hero-partner-ctl"
+                        src="/partners/duke-ctl-logo-white.png"
+                        alt="Duke Center for Teaching and Learning"
+                        width="226"
+                        height="27"
+                      />
+                    </picture>
+                  </a>
+                  <a href="https://library.duke.edu/" target="_blank" rel="noopener noreferrer" style={{ display: "block", lineHeight: 0 }}>
+                    <img
+                      src="/partners/duke-libraries-logo-white.png"
+                      alt="Duke University Libraries"
+                      width="114"
+                      height="36"
+                      style={{ display: "block", height: "36px", width: "auto" }}
+                    />
+                  </a>
+                </div>
+              </div>
             </div>
 
             {/* Topic constellation */}
