@@ -27,7 +27,7 @@ export const buildsContent = {
     "Map the full chain of human labor involved in producing an AI interaction",
   ],
 
-  questionLearningNote: "This topic examines the often-invisible human labor behind AI systems. Note: this topic did not have a Canvas module with pre-built activities in the original project. The activities here were designed to be consistent with the pedagogical patterns of the other topics while drawing from the Duke site's learning activities and resources. The TIME article in Activity 1 contains descriptions of traumatic content that workers were exposed to — consider providing a content warning. Activity 3 works best as a culminating exercise after the first two activities have established foundational knowledge.",
+  questionLearningNote: "This topic examines the often-invisible human labor behind AI systems. Content note: The TIME article in Activity 1 contains descriptions of traumatic content that workers were exposed to—consider providing a content warning. Activity 3 works best as a culminating exercise after the first two activities have established foundational knowledge.",
 
   activities: [
     {

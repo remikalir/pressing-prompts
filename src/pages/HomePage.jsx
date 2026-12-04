@@ -271,7 +271,7 @@ export default function HomePage() {
             }}
           >
             Pressing Prompts is an openly accessible resource for higher education instructors
-            worldwide. The fuller incubation narrative and team credits live on the{" "}
+            worldwide. The fuller story of our start and team credits live on the{" "}
             <Link to="/about" style={{ color: "rgba(255,255,255,0.8)", textDecoration: "underline" }}>
               About page
             </Link>.
