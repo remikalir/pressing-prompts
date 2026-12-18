@@ -9,17 +9,52 @@ import { TopicIcon } from "../icons/TopicIcon.jsx";
 // a small italic full-stop framed by two faint concentric rings,
 // punctuating the constellation the way a period punctuates a question.
 // See docs/CENTERPIECE.md for the rationale.
+//
+// ─── Hand-set orbit levels (December 2026, Topic 12) ───
+// Each topic gets one of three orbit levels (radius, dot size, and float
+// animation all follow the level) plus a few degrees of angular drift.
+// Until Topic 12, the level came from `i % 3`. Eleven and three share no
+// factor, so that cycle never closed and the constellation read as an
+// organic scatter. At twelve topics it closes four times: the smallest
+// dots land exactly at north, east, south, and west, the largest on the
+// diagonals, and the constellation reads as a designed cross. That runs
+// against the hand-drawn imperfection the visual system rests on.
+//
+// Remi chose hand-set levels over a generative fix (a cycle of five)
+// after comparing both in a preview: the drift gives the whole
+// constellation a slight angular orientation, with more movement to the
+// right of the frame. Values are keyed by topic id, not array position,
+// so reordering TOPICS doesn't scramble them. A topic missing from this
+// map falls back to the old `i % 3` rule with no drift, so adding one
+// never breaks the hero, but it should get a hand-set entry here.
+const ORBIT = {
+  need:        { level: 0, drift: 0 },
+  trust:       { level: 2, drift: 3 },
+  bias:        { level: 1, drift: -2 },
+  thinking:    { level: 1, drift: 1 },
+  sustainable: { level: 0, drift: -3 },
+  builds:      { level: 2, drift: 2 },
+  benefits:    { level: 0, drift: -1 },
+  disinfo:     { level: 1, drift: 3 },
+  theft:       { level: 2, drift: -2 },
+  spy:         { level: 2, drift: 0 },
+  friend:      { level: 0, drift: 2 },
+  decide:      { level: 1, drift: -3 },
+};
 
 export default function TopicConstellation({ size = 280 }) {
   const center = size / 2;
   return (
     <div style={{ width: size, height: size, position: "relative", flexShrink: 0 }}>
       {TOPICS.map((t, i) => {
-        const angle = (i / TOPICS.length) * Math.PI * 2 - Math.PI / 2;
-        const r = 100 + (i % 3) * 15;
+        const orbit = ORBIT[t.id] || { level: i % 3, drift: 0 };
+        const k = orbit.level;
+        const angle =
+          (i / TOPICS.length) * Math.PI * 2 - Math.PI / 2 + (orbit.drift * Math.PI) / 180;
+        const r = 100 + k * 15;
         const cx = center + Math.cos(angle) * r;
         const cy = center + Math.sin(angle) * r;
-        const s = 14 + (i % 3) * 6;
+        const s = 14 + k * 6;
         return (
           <div
             key={t.id}
@@ -35,7 +70,7 @@ export default function TopicConstellation({ size = 280 }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              animation: `constellationFloat${i % 3} ${3 + (i % 3)}s ease-in-out infinite`,
+              animation: `constellationFloat${k} ${3 + k}s ease-in-out infinite`,
               animationDelay: `${i * 0.15}s`,
             }}
           >
