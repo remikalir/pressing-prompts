@@ -417,7 +417,7 @@ export default function TopicPage() {
       {/* ═══ ACTIVITIES ═══ */}
       <section style={{ padding: "20px 32px 60px", maxWidth: "960px", margin: "0 auto" }}>
         {/* Topic-level banners */}
-        {topic.noAIByDesign && <NoAIByDesignBanner colors={colors} />}
+        {topic.noAIByDesign && <NoAIByDesignBanner colors={colors} question={topic.question} />}
         {topic.comingSoon && <ComingSoonBanner colors={colors} message={content.comingSoonMessage} />}
 
         <div

@@ -518,8 +518,8 @@ function RoleContext({ block, colors }) {
 //   }
 // Every field except `role` is optional; empty sections don't render.
 //
-// Layout: all cards fully visible in a wrapping grid (two across on
-// desktop, one column on phones), chosen in December 2026 over
+// Layout: all cards fully visible in a wrapping grid (at most two across
+// on desktop, one column on phones), chosen in December 2026 over
 // expandable and tabbed versions so cards can be compared side by side,
 // read without interaction, and printed whole to cut out.
 //
@@ -561,7 +561,10 @@ function StakeholderCards({ block, colors }) {
           margin: 0,
           padding: 0,
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          // At most two across: each column's minimum is the larger of
+          // 240px and half the row, so four cards sit 2×2 on desktop and
+          // stack to one column once the row is narrower than 492px.
+          gridTemplateColumns: "repeat(auto-fit, minmax(max(240px, calc(50% - 6px)), 1fr))",
           gap: "12px",
         }}
       >

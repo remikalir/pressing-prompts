@@ -2,9 +2,13 @@ import { T } from "../../styles/tokens.js";
 
 // ─── No AI By Design Banner ───
 // Topic-level banner explaining that this topic's activities intentionally
-// avoid AI tools as a pedagogical stance. Only used for "Do We Need AI?"
+// avoid AI tools as a pedagogical stance. Shown for any topic with
+// `noAIByDesign: true` in topics.js ("Do We Need AI?" and, since December
+// 2026, "What Should AI Decide?"). The topic's own question is quoted in
+// the copy, so one sentence serves every such topic. Wording approved by
+// Remi on December 18, 2026.
 
-export default function NoAIByDesignBanner({ colors }) {
+export default function NoAIByDesignBanner({ colors, question }) {
   return (
     <div
       style={{
@@ -45,7 +49,7 @@ export default function NoAIByDesignBanner({ colors }) {
           No AI, by design
         </div>
         <div style={{ fontFamily: T.sans, fontSize: "13px", color: T.text2, lineHeight: 1.6 }}>
-          The activities in this topic intentionally avoid AI tools. Asking "Do we need AI?" is
+          The activities in this topic intentionally avoid AI tools. Asking "{question}" is
           better explored <em>without</em> reaching for AI to answer the question — this is a
           pedagogical stance, not an omission.
         </div>
