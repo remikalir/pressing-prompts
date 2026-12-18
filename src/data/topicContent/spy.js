@@ -44,7 +44,7 @@ export const spyContent = {
       sharedFramework: {
         name: "Jigsaw Technique",
         description: "A cooperative learning structure where each group masters one piece of content, then regroups to teach peers — building collective understanding",
-        alsoUsedIn: ["sustainable"],
+        alsoUsedIn: ["sustainable", "decide"],
       },
       steps: [
         { label: "Pre-Class Reading & Annotation", detail: "Each group reads and annotates one assigned document: Meta Privacy Policy, Google Gemini Privacy Policy, OpenAI Privacy Policy, or the Pew Research Survey on American Attitudes Toward Privacy.", instructorNote: "Divide your class into 3–4 equal groups and assign each group one document. If using Hypothes.is, create an assignment in Canvas for each group. Otherwise, assign as straightforward pre-class reading with independent notes." },

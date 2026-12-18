@@ -123,6 +123,16 @@ export const TOPICS = [
     cluster: "self",
     colors: { main: "#964966", light: "#EFDFE5", mid: "#C99AAE", dark: "#5F2D44" },
   },
+  {
+    id: "decide",
+    slug: "what-should-ai-decide",
+    number: 12,
+    question: "What Should AI Decide?",
+    subtitle: "Red lines & human oversight",
+    cluster: "truth",
+    colors: { main: "#474080", light: "#E0DCF2", mid: "#A79ED8", dark: "#302A63" },
+    noAIByDesign: true,
+  },
 ];
 
 // Convenience lookups

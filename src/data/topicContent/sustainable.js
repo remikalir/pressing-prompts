@@ -45,7 +45,7 @@ export const sustainableContent = {
       sharedFramework: {
         name: "Jigsaw Technique",
         description: "A cooperative learning structure where each group masters one piece of content, then regroups to teach peers — building collective understanding",
-        alsoUsedIn: ["spy"],
+        alsoUsedIn: ["spy", "decide"],
       },
       steps: [
         { label: "Pre-Class Reading & Annotation", detail: "Read your assigned article on AI's environmental impacts. Annotate the article using Hypothes.is (or take independent notes), noting key points, reactions, and questions.", instructorNote: "Before class: divide your class into 3–4 equal groups and assign each group a different article on AI's environmental impacts — ideally covering distinct issues (e.g., energy use, water consumption, e-waste, emissions). If using Hypothes.is, create an assignment in Canvas for each group. If not, assign the article as straightforward pre-class reading with independent notes." },

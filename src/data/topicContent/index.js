@@ -19,6 +19,7 @@ import { disinfoContent } from "./disinfo.js";
 import { theftContent } from "./theft.js";
 import { spyContent } from "./spy.js";
 import { friendContent } from "./friend.js";
+import { decideContent } from "./decide.js";
 
 export const TOPIC_CONTENT = {
   bias: biasContent,
@@ -32,6 +33,7 @@ export const TOPIC_CONTENT = {
   theft: theftContent,
   spy: spyContent,
   friend: friendContent,
+  decide: decideContent,
 };
 
 export function getTopicContent(id) {
