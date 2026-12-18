@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { T } from "../../styles/tokens.js";
 
 // ─── Rich Blocks ───
@@ -11,6 +12,7 @@ import { T } from "../../styles/tokens.js";
 //   { kind: "deepfakeExamples", items: [{ label, url, caption }] }
 //   { kind: "roleContext", roles: [{ role, context }] }
 //   { kind: "comparisonTable", title, columns: [{ label, fillable }], rows: [{ label, lookFor }] }
+//   { kind: "stakeholderCards", cards: [{ role, whoYouAre, priorities: [], questions: [], remember }] }
 //
 // Any block can include an `afterStep: N` field to position it after step N
 // of the activity (1-indexed). Blocks without `afterStep` render before all
@@ -37,6 +39,8 @@ export default function RichBlocks({ blocks, colors }) {
             return <RoleContext key={i} block={block} colors={colors} />;
           case "comparisonTable":
             return <ComparisonTable key={i} block={block} colors={colors} />;
+          case "stakeholderCards":
+            return <StakeholderCards key={i} block={block} colors={colors} />;
           default:
             return null;
         }
@@ -493,5 +497,163 @@ function RoleContext({ block, colors }) {
         ))}
       </div>
     </div>
+  );
+}
+
+// ─── Stakeholder Cards ───
+// Role cards for role-play activities where each student takes a
+// stakeholder's perspective (first used in "What Should AI Decide?",
+// Activity 3). Richer than roleContext: each card carries who the
+// stakeholder is, their priorities, questions they might ask, and a
+// closing "Remember" line. Instructor guidance about printing or sharing
+// the cards belongs in the relevant step's instructorNote, not here.
+//
+// Schema:
+//   {
+//     kind: "stakeholderCards",
+//     afterStep: 2,                       // optional, as for any block
+//     cards: [
+//       { role, whoYouAre, priorities: [], questions: [], remember },
+//     ],
+//   }
+// Every field except `role` is optional; empty sections don't render.
+//
+// Layout: all cards fully visible in a wrapping grid (two across on
+// desktop, one column on phones), chosen in December 2026 over
+// expandable and tabbed versions so cards can be compared side by side,
+// read without interaction, and printed whole to cut out.
+//
+// Accessibility: the block is a labelled list of cards; each role is an
+// <h5> beneath the activity's <h3> and section <h4>s. The section labels
+// inside a card are plain text tied to their lists with aria-labelledby,
+// so heading navigation lists the four roles rather than sixteen labels.
+// Text colors: colors.main on white for roles, T.text2 / T.text3 for body
+// and labels (AA, see tokens.js), colors.dark on colors.light for the
+// Remember line. Cards avoid splitting across printed pages.
+//
+// Not yet included in playlist exports, like every other rich block.
+// Export updates are planned for a later design session.
+function StakeholderCards({ block, colors }) {
+  const baseId = useId();
+  const cards = block.cards || [];
+  if (cards.length === 0) return null;
+  const labelId = `${baseId}-label`;
+  return (
+    <div>
+      <h4
+        id={labelId}
+        style={{
+          margin: "0 0 10px 0",
+          fontFamily: T.sans,
+          fontSize: "12px",
+          fontWeight: 600,
+          textTransform: "uppercase",
+          letterSpacing: "0.08em",
+          color: colors.main,
+        }}
+      >
+        Stakeholder Cards
+      </h4>
+      <ul
+        aria-labelledby={labelId}
+        style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: "12px",
+        }}
+      >
+        {cards.map((card, i) => (
+          <StakeholderCard key={i} card={card} colors={colors} idPrefix={`${baseId}-${i}`} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function StakeholderCard({ card, colors, idPrefix }) {
+  const textWrap = { minWidth: 0, overflowWrap: "anywhere", wordBreak: "break-word" };
+  const sectionLabel = {
+    margin: "12px 0 4px 0",
+    fontFamily: T.sans,
+    fontSize: "11px",
+    fontWeight: 600,
+    textTransform: "uppercase",
+    letterSpacing: "0.06em",
+    color: T.text3,
+  };
+  const bodyText = { fontFamily: T.sans, fontSize: "13px", color: T.text2, lineHeight: 1.6 };
+  const list = (items, key, label) =>
+    items && items.length > 0 ? (
+      <>
+        <p id={`${idPrefix}-${key}`} style={sectionLabel}>
+          {label}
+        </p>
+        <ul aria-labelledby={`${idPrefix}-${key}`} style={{ margin: 0, paddingLeft: "18px", listStyleType: "disc" }}>
+          {items.map((item, j) => (
+            <li key={j} style={{ ...bodyText, marginBottom: "2px" }}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : null;
+
+  return (
+    <li
+      style={{
+        ...textWrap,
+        display: "flex",
+        flexDirection: "column",
+        background: "white",
+        border: `1px solid ${colors.mid}`,
+        borderRadius: "10px",
+        overflow: "hidden",
+        breakInside: "avoid",
+        pageBreakInside: "avoid",
+      }}
+    >
+      <h5
+        style={{
+          margin: 0,
+          padding: "14px 18px 10px",
+          fontFamily: T.serif,
+          fontSize: "19px",
+          fontWeight: 400,
+          fontStyle: "italic",
+          color: colors.main,
+          borderBottom: `1px solid ${colors.light}`,
+        }}
+      >
+        {card.role}
+      </h5>
+      <div style={{ padding: "2px 18px 14px", flex: 1 }}>
+        {card.whoYouAre && (
+          <>
+            <p style={sectionLabel}>Who you are</p>
+            <p style={{ ...bodyText, margin: 0 }}>{card.whoYouAre}</p>
+          </>
+        )}
+        {list(card.priorities, "priorities", "Your priorities")}
+        {list(card.questions, "questions", "Questions you might ask")}
+      </div>
+      {card.remember && (
+        <p
+          style={{
+            margin: 0,
+            padding: "10px 18px",
+            background: colors.light,
+            fontFamily: T.sans,
+            fontSize: "13px",
+            lineHeight: 1.55,
+            color: colors.dark,
+          }}
+        >
+          <span style={{ fontWeight: 600 }}>Remember:</span> {card.remember}
+        </p>
+      )}
+    </li>
   );
 }
