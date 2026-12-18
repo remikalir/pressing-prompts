@@ -1,9 +1,10 @@
 // ─── TopicIcon ───
 // One component renders the right SVG icon for any topic, given its id.
-// All eleven icons designed in Sprint 3 (visual identity) as part of the
-// Muth-inspired register: filled silhouettes (with the lone exception of
-// the Thinking spiral, which is a single stroked gesture) on a 100×100
-// viewBox so they hold their character from 14px through 64px+.
+// The first eleven icons were designed in Sprint 3 (visual identity), and
+// the twelfth (decide) in December 2026, all in the Muth-inspired
+// register: filled silhouettes (with the lone exception of the Thinking
+// spiral, which is a single stroked gesture) on a 100×100 viewBox so they
+// hold their character from 14px through 64px+.
 //
 // Icons consume `currentColor` for both fill and stroke, so the consumer
 // controls color via the `color` prop. Default fill on the <svg> means
@@ -147,6 +148,30 @@ const ICON_PATHS = {
       />
       <path d="M28 42 L14 44 L28 48 Z" />
       <path d="M68 48 L86 40 L84 54 L70 56 Z" />
+    </>
+  ),
+
+  // Trust & Truth — raised open palm above a hand-drawn baseline: the
+  // human hand that says "stop," the line it will not let pass. Fingers
+  // splay slightly and separate only near their tips; the index finger
+  // meets the thumb in a single acute V; the underside curves with no
+  // wrist. The palm crease is carved as negative space (fill-rule
+  // evenodd), which also shows that the palm faces the viewer. The hand
+  // sits in a translated group so the baseline stays centered.
+  decide: (
+    <>
+      <path d="M10 84.6 Q30 83.6 50 84.4 Q70 85.2 90 83.8 Q91.2 84 90.8 87 Q70 88.2 50 87.6 Q30 87 10.4 88.4 Q9 87.6 10 84.6 Z" />
+      <g transform="translate(3 2)">
+        <path d="M46.4 40 L46.6 20 Q46.8 14.8 50.2 14.8 Q53.6 15 53.6 20 L53.4 40 Z" />
+        <path transform="rotate(6 58 40)" d="M54.8 40 L55 23 Q55.2 18.2 58.2 18.4 Q61.3 18.6 61.1 23 L61 40 Z" />
+        <path transform="rotate(13 65 42)" d="M62.4 42 L62.4 30 Q62.6 25.6 65.2 25.8 Q68 26 67.8 30.5 L67.8 44 Z" />
+        <path d="M35.95 25.64 Q36.3 19.7 39.2 19.5 Q42.3 19.5 42.9 24.7 L45.2 42 L44 52 L39.9 54.2 Z" />
+        <path
+          fillRule="evenodd"
+          d="M42 37.8 Q53 34.5 67.8 38 Q69 52 67.6 63 Q64.5 75.5 52.5 77 Q41.5 77.2 38 66 Q38.8 60 41.6 54.6 Z M42.6 61.5 Q50.5 54.6 60.4 55.8 Q51.4 57.4 44.2 63.2 Z"
+        />
+        <path d="M38.4 67 Q31 61 26.2 53.2 Q22.8 47.6 25.6 44.8 Q28.8 42.4 32.2 46.2 Q36 51 39.9 54.2 L41.6 58 Z" />
+      </g>
     </>
   ),
 };
