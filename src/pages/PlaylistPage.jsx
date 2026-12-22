@@ -12,6 +12,7 @@ import {
 import NavBar from "../components/layout/NavBar.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import GrainOverlay from "../components/layout/GrainOverlay.jsx";
+import StepDetail from "../components/topic/StepDetail.jsx";
 
 // ─── Playlist (standalone page) ───
 // Three export paths and a content-rich list view. The on-screen list,
@@ -351,7 +352,11 @@ function ActiveRow({ item, onRemove }) {
                       </span>
                     )}
                   </div>
-                  {step.detail && <div style={{ marginTop: "4px" }}>{step.detail}</div>}
+                  {step.detail && (
+                    <div style={{ marginTop: "4px" }}>
+                      <StepDetail text={step.detail} />
+                    </div>
+                  )}
                   {step.instructorNote && (
                     <div style={instructorNoteStyle}>
                       <strong>Learning Note:</strong> {step.instructorNote}

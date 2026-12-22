@@ -4,7 +4,9 @@
 //   2. Footnote markers   [^N]            — rendered as superscript anchor
 //                                            linking to #page-note-N
 //   3. Markdown links     [text](url)     — rendered as <a> with target=_blank
-//   4. Bold               **text**        — rendered as <strong>
+//   4. Bold               **text**        — rendered as <strong> at weight 600
+//                                            (browsers default to 700, which
+//                                            the type system leaves out)
 //   5. Italic             *text*          — rendered as <em>
 //
 // The footnote-marker pattern intentionally runs before the generic link
@@ -31,7 +33,7 @@ export function renderInlineMarkdown(s) {
       (_match, text, url) =>
         `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`
     )
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight: 600">$1</strong>')
     .replace(/\*(.+?)\*/g, "<em>$1</em>");
 }
 

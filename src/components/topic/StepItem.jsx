@@ -1,9 +1,11 @@
 import { T } from "../../styles/tokens.js";
 import LearningNote from "./LearningNote.jsx";
+import StepDetail from "./StepDetail.jsx";
 
 // ─── Step Item ───
-// A single step in an activity timeline. Numbered circle, label, detail,
-// optional time pill, optional instructor-facing Learning Note.
+// A single step in an activity timeline. Numbered circle, label, detail
+// (paragraphs and bulleted lists — see StepDetail.jsx), optional time pill,
+// optional instructor-facing Learning Note.
 
 export default function StepItem({ step, index, showNotes, colors, isLast }) {
   return (
@@ -83,17 +85,16 @@ export default function StepItem({ step, index, showNotes, colors, isLast }) {
             </span>
           )}
         </div>
-        <p
+        <div
           style={{
-            margin: 0,
             fontSize: "14px",
             lineHeight: 1.7,
             fontFamily: T.sans,
             color: T.text2,
           }}
         >
-          {step.detail}
-        </p>
+          <StepDetail text={step.detail} />
+        </div>
         {step.instructorNote && (
           <LearningNote visible={showNotes}>{step.instructorNote}</LearningNote>
         )}

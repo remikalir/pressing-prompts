@@ -151,8 +151,10 @@ function renderActiveActivity(lines, act) {
       const time = step.time ? ` _(${step.time})_` : "";
       lines.push(`${i + 1}. **${heading}**${time}`);
       if (step.detail) {
-        // Indent the detail under the numbered item
-        lines.push(`   ${step.detail}`);
+        // Indent the detail under the numbered item. A detail can hold
+        // paragraphs and "- " bullets (see StepDetail.jsx), so indent every
+        // line, leaving blank lines blank, to keep them inside this item.
+        step.detail.split("\n").forEach((l) => lines.push(l.trim() ? `   ${l}` : ""));
       }
       if (step.instructorNote) {
         lines.push("");
