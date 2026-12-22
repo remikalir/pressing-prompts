@@ -399,11 +399,11 @@ export const decideContent = {
   connectedTopics: [
     {
       topicId: "spy",
-      relation: "TK: relation gloss to be written by Hannah and Remi",
+      relation: "AI tools rely on our personal data to make decisions, raising concerns about privacy and surveillance",
     },
     {
       topicId: "trust",
-      relation: "TK: relation gloss to be written by Hannah and Remi",
+      relation: "When AI is embedded into decision-making tools, reliability becomes important because errors can have real-world consequences",
     },
   ],
 };
