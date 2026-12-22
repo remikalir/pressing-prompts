@@ -6,7 +6,12 @@
 // Topic numbering reflects the original Duke toolkit ordering; thematic
 // clusters (truth / power / self) are how the homepage groups them.
 // The architecture is built to grow — adding a topic is a metadata
-// entry plus a content module; nothing site-wide assumes a fixed count.
+// entry, a content module, an icon, and an illustration; nothing breaks
+// at a new count. Two things are hand-tuned for twelve topics and need
+// a manual update when one is added: the ORBIT map in
+// src/components/home/TopicConstellation.jsx (a topic missing from it
+// falls back to an automatic position) and the orb layout in
+// public/og-image.png.
 //
 // ─── Palette ───
 // The color values below are the locked v2 palette (Sprint 3, visual

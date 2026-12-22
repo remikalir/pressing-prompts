@@ -6,15 +6,17 @@
 
 ## 1. What this is
 
-The palette is the system that governs every color in Pressing Prompts: the eleven topic palettes (each with light / mid / main / dark variants), the three thematic cluster identities, and the relationship between them and the brand chrome. This document captures the design philosophy, the scaling logic for new topics, and the exact values currently in use.
+The palette is the system that governs every color in Pressing Prompts: the twelve topic palettes (each with light / mid / main / dark variants), the three thematic cluster identities, and the relationship between them and the brand chrome. This document captures the design philosophy, the scaling logic for new topics, and the exact values currently in use.
 
 The values themselves live in code:
 
-- `src/data/topics.js` — eleven topic palettes (`colors.{light, mid, main, dark}` per topic)
+- `src/data/topics.js` — twelve topic palettes (`colors.{light, mid, main, dark}` per topic)
 - `src/data/clusters.js` — three cluster identity colors
 - `src/styles/tokens.js` — neutral chrome tokens (`chrome`, `bg`, `bgWarm`, `accent`, etc.)
 
 This doc is the *why*. The code is the *what*.
+
+**Partner logos.** Since December 2026 the Duke Center for Teaching and Learning and Duke University Libraries logos appear in the footer, the homepage hero, and the share image (`public/og-image.png`). They are the only marks in the interface whose design isn't governed here. Use the white versions only, on the dark chrome only. Serve them from `public/partners/`, never hotlinked, and never recolor them. On the share image they sit at 90% white beside an "A PROJECT OF" eyebrow at 55% white, so they don't outweigh the headline.
 
 ---
 
@@ -59,7 +61,7 @@ If a candidate color fails any of these three guardrails, it doesn't belong in t
 
 ## 4. The hue map — where existing topics sit
 
-The eleven mains, sorted by hue:
+The twelve mains, sorted by hue:
 
 | Hue | Topic | Main | Cluster |
 |-----|-------|------|---------|
@@ -72,6 +74,7 @@ The eleven mains, sorted by hue:
 | 171° | Benefits | `#2A7569` | Power |
 | 206° | Builds | `#4D5A63` | Power |
 | 225° | Thinking | `#5A6FA6` | Self |
+| 247° | Decide | `#474080` | Truth |
 | 280° | Spy | `#6F4283` | Self |
 | 336° | Friend | `#964966` | Self |
 
@@ -87,12 +90,12 @@ Cluster anchors (in hue terms):
 
 ## 5. Available zones for future topics
 
-The hue space currently has four open regions. New topics should claim a position in one of these zones before considering the crowded zones:
+The hue space had four open regions when this was written; the twelfth topic, Decide, has since taken the indigo one. New topics should claim a position in an open zone before considering the crowded zones:
 
 | Hue range | Character | Open for |
 |-----------|-----------|----------|
 | ~60–130° | Yellow → olive → lime → green | The largest open territory. Could host topics about deliberation, archives, agriculture, data — anything that semantically benefits from earthy organic green. |
-| ~235–270° | Deep indigo → blue-violet | Where the proposed twelfth topic sits. Reads as judicial dusk: deliberation, weighing, threshold of decision. |
+| ~235–270° | Deep indigo → blue-violet | **Taken by Decide (247°), December 2026.** Thinking (225°) and Spy (280°) flank it, so little room remains. |
 | ~340–360° | Magenta → rose-red | Tight wrap-around space. Could host one more warm topic before the warm zone is fully crowded. |
 | ~175–200° | Cyan → sky-blue | Small gap between Benefits (171°) and Builds (206°). Could host one more cool topic. |
 
@@ -104,7 +107,7 @@ The crowded zone (~5–20°) — where Need, Trust, and Disinfo all live — has
 
 Each topic belongs to exactly one cluster:
 
-- **Trust & Truth** — How do we evaluate what AI tells us? *(Trust, Bias, Disinfo)*
+- **Trust & Truth** — How do we evaluate what AI tells us? *(Trust, Bias, Disinfo, Decide)*
 - **Power & Access** — Who controls AI and who is affected? *(Sustainable, Builds, Benefits, Theft)*
 - **Self & Society** — How does AI change us and our world? *(Need, Thinking, Spy, Friend)*
 
@@ -164,33 +167,44 @@ If no existing cluster fits:
 ## 8. Practical limits
 
 - **Per cluster:** comfortable at 3–4 topics; workable at 5–6; sub-cluster signal beyond ~6.
-- **Per palette:** comfortable at 11 topics; workable at ~16–18; beyond that, hue space crowds and we'd need a second axis (e.g., a "deep" and a "light" version of the same hue family — different topics, same hue, different lightness).
+- **Per palette:** comfortable at 12 topics (written at 11; the twelfth took an open zone without crowding its neighbors); workable at ~16–18; beyond that, hue space crowds and we'd need a second axis (e.g., a "deep" and a "light" version of the same hue family — different topics, same hue, different lightness).
 - **Atmospheric band as floor:** a topic that *needs* a vivid color to read right is signaling that either the topic doesn't fit this collection, or the collection's register has changed. Either is a meaningful signal — investigate before pushing the band.
 
 ---
 
-## 9. Worked example — "What should AI decide?"
+## 9. Worked example — "What Should AI Decide?"
 
-This topic is in development for a future sprint. Its palette derivation is included here as a reference for the decision algorithm in action.
+*Locked December 2026, when the topic shipped. This replaces an earlier proposal written while the topic was planned for Self & Society; that proposal and why it was set aside are below.*
 
-**Cluster:** Self & Society. The topic is about delegation of judgment — the human-AI relationship at the boundary of agency. Same family as Need (relationship to AI as tool), Thinking (as cognitive partner), Spy (as observer), Friend (as companion). It's another facet of how AI changes us — specifically, what we hand over.
+**Cluster:** Trust & Truth. Hannah placed the topic there, which balances the clusters at four topics each.
 
-**Hue slot:** ~245° (deep blue-violet). Sits in the open zone between Thinking (225°, periwinkle) and Spy (280°, violet) — both in the same cluster, both leaving room. Reads as judicial dusk: deliberation, weight, the threshold of decision.
+**Hue slot:** ~247° (deep blue-violet), in the open indigo zone between Thinking (225°) and Spy (280°). The hue was first derived from Self & Society membership: the gap between two Self topics. That argument fell away when the cluster changed, but the hue holds on better grounds. The Trust & Truth anchor is ink-blue `#324E68` (208°), so a blue-violet member sits inside its own anchor's family, much as Spy (280°) sits near Self's aubergine (290°). Before this topic, Trust & Truth had no cool member (Trust 17°, Disinfo 18°, Bias 138°).
 
-**Proposed values:**
+**Locked values (Option B):**
 
 | Variant | Hex | Notes |
 |---------|-----|-------|
-| Main | `#524A91` | L≈43%, S≈33% — within atmospheric band |
-| Light | `#DEDDF0` | L≈90%, low saturation |
-| Mid | `#9B97C9` | L≈75%, moderate saturation |
-| Dark | `#363177` | L≈30%, hue preserved, saturation lifted |
+| Main | `#474080` | L≈38%, S≈33% — within atmospheric band |
+| Light | `#E0DCF2` | L≈91% |
+| Mid | `#A79ED8` | L≈73%, S≈43% |
+| Dark | `#302A63` | L≈28%, hue preserved |
 
-These values are **proposed, not locked**. They will be reviewed and finalized when the topic enters development.
+**Not adopted: the earlier proposal** (`#524A91` / `#DEDDF0` / `#9B97C9` / `#363177`), for three reasons in order of weight:
+
+1. **Its mid could not carry an in-palette anchor.** `#9B97C9` is a lavender-gray that disappears into its own light wash, the failure that sent Bias off-palette. Option B lifts the mid's saturation about ten points.
+2. **Separation from Thinking.** At L 43% the earlier main read as a sibling of Thinking's `#5A6FA6` at constellation dot sizes. L 38% separates them without moving the hue.
+3. **A third option at 258°** (`#523C84`) was tested and rejected: it starts reading as Spy's `#6F4283`.
+
+**Consequences, accepted:**
+
+- Option B's dark (`#302A63`, L≈28%) is deeper than Thinking's `#3D4F7C` (L≈36%). Dark carries every structural form in a topic illustration, so this topic's illustration reads heavier than its neighbors, which was judged right for a topic about irreversible decisions.
+- **The illustration's anchor is off-palette anyway.** Option B's mid was lifted so an in-palette anchor would be possible, but the final illustration draws its line in Trust's sienna (`#A55B36`, highlight `#D4A48C`) to match the other Trust & Truth anchors. It is the system's third off-palette exception, after Benefits and Bias (`docs/ILLUSTRATIONS.md` §9, December 18, 2026). The mid still does its interface work: activity-card borders and the other UI accents that use `colors.mid`.
 
 ---
 
 ## 10. Change log
+
+- **December 2026, twelfth topic.** "What Should AI Decide?" added to Trust & Truth with the Option B palette (§9), which replaces the earlier Self & Society proposal. The clusters are now 4/4/4. Partner logos noted in §1.
 
 - **Sprint 3 (current).** v2 palette locked. Eleven topic palettes rebalanced from the original Duke-inherited values to the atmospheric, muted, watercolor-tonal system documented here. Three cluster identities established as deep counterpoints (ink-blue, port-burgundy, aubergine), replacing the previous practice of borrowing a member topic's color for the cluster.
 
@@ -203,7 +217,7 @@ These values are **proposed, not locked**. They will be reviewed and finalized w
 - `src/data/topics.js` — current topic palette values
 - `src/data/clusters.js` — current cluster identity values
 - `src/styles/tokens.js` — chrome, neutrals, accents
-- `src/components/icons/TopicIcon.jsx` — the eleven topic icons (silhouettes plus one stroked spiral); add a new entry keyed by topic id when adding a topic
+- `src/components/icons/TopicIcon.jsx` — the twelve topic icons (silhouettes plus one stroked spiral); add a new entry keyed by topic id when adding a topic
 - `src/components/illustrations/*.jsx` — topic illustrations (use `colors.light`, `colors.mid`, `colors.main`)
 - `src/components/home/TopicConstellation.jsx` — homepage hero constellation
 - `src/components/home/ClusterIllustration.jsx` — cluster header marks

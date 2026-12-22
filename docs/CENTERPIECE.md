@@ -6,7 +6,7 @@
 
 ## 1. What this is
 
-A small composite glyph at the center of the eleven-orb topic constellation in the homepage hero. Three elements:
+A small composite glyph at the center of the twelve-orb topic constellation in the homepage hero. Three elements:
 
 - **Outer ring** at radius 18 (within a 40×40 viewBox), 0.5px stroke, white at 18% opacity
 - **Inner ring** at radius 12, 0.5px stroke, white at 9% opacity (half the outer)
@@ -18,7 +18,7 @@ The whole composition lives in `src/components/home/TopicConstellation.jsx` and 
 
 ## 2. Why an italic full-stop
 
-The constellation visualizes eleven *questions* — every Pressing Prompt is literally a question topic ("Is AI Biased?", "Can We Trust AI?", etc.). The project's identity is explicitly editorial-typographic: the wordmark is set in Instrument Serif italic, the homepage hero and topic page heroes use the same italic register, and the project's voice is the voice of essay-style inquiry.
+The constellation visualizes twelve *questions* — every Pressing Prompt is literally a question topic ("Is AI Biased?", "Can We Trust AI?", etc.). The project's identity is explicitly editorial-typographic: the wordmark is set in Instrument Serif italic, the homepage hero and topic page heroes use the same italic register, and the project's voice is the voice of essay-style inquiry.
 
 A single italic full-stop at the constellation's center is the typographic gesture *that closes a sentence*. It punctuates the orbit of questions. It speaks the project's native language — italic serif typography — at the smallest possible scale, as a single mark.
 
@@ -88,6 +88,8 @@ The SVG carries `aria-hidden="true"` because the centerpiece is purely decorativ
 ---
 
 ## 7. Change log
+
+- **December 2026, twelve orbs.** With a twelfth topic, the automatic `i % 3` orbit levels put the four smallest orbs at north, east, south, and west and the four largest on the diagonals, so the constellation read as a cross. `TopicConstellation.jsx` now sets each topic's orbit by hand in an `ORBIT` map: a level (radius, orb size, and float keyframe, as before) and a small angular drift in degrees. Remi chose this over a generative alternative for its "overall angular orientation" and movement toward the right of the frame. A topic missing from the map falls back to `i % 3` with no drift, so a new topic still renders, but it should get an entry. The centerpiece itself is unchanged.
 
 - **Sprint 3, item 5 (final).** Centerpiece locked as the italic-stop composite. Replaces the placeholder soft-glow disc that rendered at `rgba(255,255,255,0.05)` (effectively invisible) and was flagged in the file header as a Sprint 3 to-do.
 
